@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self' blob:; font-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';">
+<title>Career Application Hub | Private vault</title>
+<style>
+:root{color-scheme:dark;--bg:#101b28;--panel:#172638;--line:#34475c;--ink:#edf5f8;--muted:#9fafbf;--accent:#75dfc9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 30% 15%,#233b4a 0,transparent 45%),var(--bg);font:15px/1.5 system-ui,sans-serif;color:var(--ink);min-height:100vh}
+[hidden]{display:none!important}.center{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}.card{width:min(100%,470px);padding:34px;border:1px solid var(--line);background:var(--panel);border-radius:20px;box-shadow:0 22px 68px #0005}.crest{width:52px;height:52px;border-radius:15px;background:#244a48;color:var(--accent);display:grid;place-items:center;margin-bottom:24px}.crest svg{height:25px;width:25px}h1{font-size:29px;line-height:1.18;letter-spacing:-.6px;margin:0 0 12px}p{color:var(--muted);margin:0 0 20px}.eyebrow{font-size:12px;color:var(--accent);letter-spacing:.11em;text-transform:uppercase;font-weight:700;margin-bottom:12px}label{display:block;margin-bottom:7px;font-weight:600}input{width:100%;border:1px solid var(--line);border-radius:9px;background:#0d1926;color:var(--ink);padding:14px;font:inherit}input:focus{outline:2px solid var(--accent);outline-offset:2px}.row{display:flex;gap:8px;align-items:center}.row input{flex:1;min-width:0}button{border:1px solid var(--line);border-radius:9px;background:#1d3041;color:var(--ink);padding:12px 14px;cursor:pointer;font:600 14px system-ui}button:disabled{cursor:wait;opacity:.6}button.primary{background:var(--accent);border-color:var(--accent);color:#122a2d;width:100%;margin:14px 0 10px;font-size:15px}button:hover{filter:brightness(1.08)}#error{color:#ffb7ab;margin:0 0 10px;font-size:13px;min-height:20px}.small{font-size:12px;color:var(--muted)}.rule{height:1px;background:var(--line);margin:19px 0}.secure{display:flex;align-items:center;gap:8px;margin:10px 0}.dot{background:var(--accent);height:8px;width:8px;border-radius:50%}.shell{display:flex;flex-direction:column;height:100dvh;background:#101b28}.top{display:flex;align-items:center;justify-content:space-between;padding:7px 12px;gap:8px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}.top strong{color:var(--accent)}.top button{padding:6px 12px}.top span{margin-right:auto}.frame{border:0;width:100%;flex:1;min-height:0;background:#f4f7fb}.status{font-size:11px;margin-left:8px}.warning{color:#f4c27a} @media(max-width:550px){.card{padding:26px}.top span{display:none}.status{display:inline!important}}
+</style></head>
+<body>
+<main class="center" id="locked">
+ <section class="card" aria-labelledby="title">
+   <div class="crest" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 1 1 8 0v4"/><path d="M12 14v3"/></svg></div>
+   <div class="eyebrow">Private workspace</div><h1 id="title">Career Application Hub</h1>
+   <p>Enter your private unlock key to access your career data, résumé files and job tracker.</p>
+   <form id="unlock-form" autocomplete="off">
+     <label for="unlock-key">Unlock key</label>
+     <div class="row"><input type="password" id="unlock-key" required autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Paste your CH- key"><button id="reveal" type="button" aria-label="Show unlock key">Show</button></div>
+     <button class="primary" id="unlock" type="submit">Unlock dashboard</button>
+     <div id="error" role="status" aria-live="polite"></div>
+   </form>
+   <div class="rule"></div><div class="secure"><span class="dot"></span><strong>Browser-side encryption</strong></div>
+   <div class="small">The hosted file is encrypted. The key is not transmitted or saved by this page. Your edits are encrypted before they are stored locally. Auto-lock after 15 minutes of inactivity.</div>
+   <div class="small" style="margin-top:12px">Use only the verified URL and trusted code. Keep your private key in a password manager. No cross-device sync.</div>
+ </section>
+</main>
+<section class="shell" id="unlocked" hidden>
+ <div class="top"><strong>● Vault unlocked</strong><span class="status" id="storage-status">Encrypted local storage</span><span>Locks after 15 min idle</span><button id="lock">Lock dashboard</button></div>
+ <iframe id="dashboard" class="frame" title="Career Application Hub" sandbox="allow-scripts allow-same-origin allow-downloads allow-popups allow-popups-to-escape-sandbox allow-modals" allow="clipboard-read; clipboard-write"></iframe>
+</section>
+<script src="vault.js"></script></body></html>
